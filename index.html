@@ -84,7 +84,13 @@
     });
   }
   function openSheet(k) { if (tg) tg.openLink(LINKS[k]); else window.open(LINKS[k], '_blank'); }
-  function openPost(k) { if (tg) tg.openTelegramLink(POSTS[k]); else window.open(POSTS[k], '_blank'); }
+  // Пост открывается в канале под мини-приложением, поэтому мини-приложение закрываем, чтобы пост было видно
+  function openPost(k) {
+    const url = POSTS[k];
+    if (!tg) { window.open(url, '_blank'); return; }
+    try { tg.openTelegramLink(url); } catch (e) { tg.openLink(url); return; }
+    setTimeout(function () { tg.close(); }, 400);
+  }
   function subscribe() { if (tg) tg.openTelegramLink('https://t.me/balgynnie'); else location.href = 'https://t.me/balgynnie'; }
 
   function check() {
