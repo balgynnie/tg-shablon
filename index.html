@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Шаблондар · t.me/balgynnie</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root { --cream:#fbf3df; --ink:#3b332e; --muted:#8a7f77; --gold:#c9a34a; --pink:#f3c6c7; --yellow:#f3e1a2; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; background:var(--cream); color:var(--ink);
+         font-family:Montserrat, system-ui, sans-serif; display:flex; justify-content:center; }
+  main { width:100%; max-width:420px; padding:40px 24px 32px; display:flex; flex-direction:column; gap:18px; }
+  .hand { font-family:Caveat, cursive; font-size:28px; color:var(--gold); transform:rotate(-3deg); margin:0; }
+  h1 { margin:0; font-size:30px; line-height:1.1; font-weight:800; }
+  p { margin:0; font-size:15px; line-height:1.45; color:var(--muted); }
+  .btn { display:block; width:100%; padding:16px 18px; border:0; border-radius:16px; font:700 16px Montserrat, sans-serif;
+         color:var(--ink); text-align:left; cursor:pointer; }
+  .btn small { display:block; margin-top:4px; font-weight:500; font-size:13px; color:var(--muted); }
+  .b1 { background:var(--pink); } .b2 { background:var(--yellow); }
+  .main { background:var(--ink); color:#fff; text-align:center; }
+  .ghost { background:transparent; border:1.5px solid var(--ink); text-align:center; }
+  .hide { display:none; }
+  .foot { margin-top:auto; padding-top:24px; text-align:center; font-size:13px; font-weight:700; color:var(--gold); }
+  .spin { width:28px; height:28px; border:3px solid #eadfcb; border-top-color:var(--gold); border-radius:50%; animation:s 0.8s linear infinite; }
+  @keyframes s { to { transform:rotate(360deg); } }
+</style>
+</head>
+<body>
+<main>
+  <p class="hand">тегін шаблондар</p>
+
+  <section id="loading" style="display:flex; flex-direction:column; gap:14px">
+    <h1>Тексеріп жатырмыз</h1>
+    <div class="spin" aria-hidden="true"></div>
+  </section>
+
+  <section id="ok" class="hide" style="flex-direction:column; gap:14px">
+    <h1>Рахмет, жазылғаныңызға!</h1>
+    <p>Шаблонды таңдаңыз, сосын "Создать копию" басыңыз. Көшірме өз Google Drive-ыңызға сақталады.</p>
+    <button class="btn b1" type="button" onclick="openSheet('plan')">Жоспар 2027<small>Жыл мақсаттары · Әдет трекері · Кітаптар</small></button>
+    <button class="btn b2" type="button" onclick="openSheet('save')">Ақша жинау челленджі<small>100 ұяшық · статистика</small></button>
+  </section>
+
+  <section id="no" class="hide" style="flex-direction:column; gap:14px">
+    <h1>Алдымен каналға жазылыңыз</h1>
+    <p>Шаблондар t.me/balgynnie каналының жазылушыларына ғана ашық.</p>
+    <button class="btn main" type="button" onclick="subscribe()">Каналға жазылу</button>
+    <button class="btn ghost" type="button" onclick="check()">Жазылдым, тексеру</button>
+  </section>
+
+  <section id="err" class="hide" style="flex-direction:column; gap:14px">
+    <h1>Бір қате кетті</h1>
+    <p id="errText">Бұл бетті Telegram арқылы ашыңыз.</p>
+    <button class="btn ghost" type="button" onclick="check()">Қайта көру</button>
+  </section>
+
+  <div class="foot">t.me/balgynnie</div>
+</main>
+
+<script>
+  // URL веб-приложения Apps Script (из "Развернуть" -> "Управление развертываниями")
+  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxKb2WNq1ZOqdHXN1Z4qK8kkSy8RreaIDxHoWRq89bJ6R14GhHfmXOj1i10zCb-aYVa/exec';
+
+  const LINKS = {
+    plan: 'https://docs.google.com/spreadsheets/d/1RZ_bsGoRXr4sS3b7tZwqfXsGWF55s-3_0SK3yekZbv4/copy',
+    save: 'https://docs.google.com/spreadsheets/d/1fzOhkleMaZmkW_72KZFf3ScPPjUKsujtLE7pjORBfG4/copy'
+  };
+  const tg = window.Telegram && window.Telegram.WebApp;
+  if (tg) { tg.ready(); tg.expand(); try { tg.setHeaderColor('#fbf3df'); tg.setBackgroundColor('#fbf3df'); } catch (e) {} }
+
+  function show(id) {
+    ['loading', 'ok', 'no', 'err'].forEach(function (s) {
+      const el = document.getElementById(s);
+      el.classList.toggle('hide', s !== id);
+      el.style.display = s === id ? 'flex' : 'none';
+    });
+  }
+  function openSheet(k) { if (tg) tg.openLink(LINKS[k]); else window.open(LINKS[k], '_blank'); }
+  function subscribe() { if (tg) tg.openTelegramLink('https://t.me/balgynnie'); else location.href = 'https://t.me/balgynnie'; }
+
+  function check() {
+    if (!tg || !tg.initData) { document.getElementById('errText').textContent = 'Бұл бетті Telegram арқылы ашыңыз.'; show('err'); return; }
+    show('loading');
+    fetch(APPS_SCRIPT_URL + '?initData=' + encodeURIComponent(tg.initData))
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d.ok) { document.getElementById('errText').textContent = 'Тексеру сәтсіз болды. Қайта көріңіз.'; show('err'); return; }
+        if (d.subscribed) {
+          show('ok');
+          const p = tg.initDataUnsafe && tg.initDataUnsafe.start_param;
+          if (p && LINKS[p]) openSheet(p);
+        } else show('no');
+      })
+      .catch(function () { document.getElementById('errText').textContent = 'Интернетті тексеріп, қайта көріңіз.'; show('err'); });
+  }
+  check();
+</script>
+</body>
+</html>
