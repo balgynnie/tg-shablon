@@ -18,7 +18,7 @@
   .btn { display:block; width:100%; padding:16px 18px; border:0; border-radius:16px; font:700 16px Montserrat, sans-serif;
          color:var(--ink); text-align:left; cursor:pointer; }
   .btn small { display:block; margin-top:4px; font-weight:500; font-size:13px; color:var(--muted); }
-  .b1 { background:var(--pink); } .b2 { background:var(--yellow); }
+  .b1 { background:var(--pink); } .b2 { background:var(--yellow); } .b3 { background:#c9e3c4; }
   .main { background:var(--ink); color:#fff; text-align:center; }
   .ghost { background:transparent; border:1.5px solid var(--ink); text-align:center; }
   .hide { display:none; }
@@ -38,8 +38,11 @@
 
   <section id="ok" class="hide" style="flex-direction:column; gap:14px">
     <h1>Каналға жазылғаныңызға рахмет!</h1>
-    <p>Шаблонды ашып, "Создать копию" басыңыз. Көшірме өз Google Drive-ыңызға сақталады.</p>
-    <button class="btn b1" type="button" onclick="openSheet('save')">Ақша жинау челленджі<small>100 ұяшық · статистика</small></button>
+    <p>Шаблонды ашып, "Создать копию" басыңыз. Көшірме сіздің Google аккаунтыңызға сақталады</p>
+    <p>Басқа пайдалы материалдарды тізімнен таба аласыз (толықтырылады)</p>
+    <button class="btn b1" type="button" onclick="openSheet('save')">Ақша жинау челленджі • шаблон<small>100 ұяшық · статистика</small></button>
+    <button class="btn b2" type="button" onclick="openPost('kit')">Claude монтаж, посттар, презентациялар, сайт, приложение жасауға арналған набор</button>
+    <button class="btn b3" type="button" onclick="openPost('apps')">Claude монтажға ең керек 3 программа</button>
   </section>
 
   <section id="no" class="hide" style="flex-direction:column; gap:14px">
@@ -66,6 +69,10 @@
     plan: 'https://docs.google.com/spreadsheets/d/1RZ_bsGoRXr4sS3b7tZwqfXsGWF55s-3_0SK3yekZbv4/copy',
     save: 'https://docs.google.com/spreadsheets/d/1fzOhkleMaZmkW_72KZFf3ScPPjUKsujtLE7pjORBfG4/copy'
   };
+  const POSTS = {
+    kit: 'https://t.me/balgynnie/2133',
+    apps: 'https://t.me/balgynnie/2130'
+  };
   const tg = window.Telegram && window.Telegram.WebApp;
   if (tg) { tg.ready(); tg.expand(); try { tg.setHeaderColor('#fbf3df'); tg.setBackgroundColor('#fbf3df'); } catch (e) {} }
 
@@ -77,6 +84,7 @@
     });
   }
   function openSheet(k) { if (tg) tg.openLink(LINKS[k]); else window.open(LINKS[k], '_blank'); }
+  function openPost(k) { if (tg) tg.openTelegramLink(POSTS[k]); else window.open(POSTS[k], '_blank'); }
   function subscribe() { if (tg) tg.openTelegramLink('https://t.me/balgynnie'); else location.href = 'https://t.me/balgynnie'; }
 
   function check() {
