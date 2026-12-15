@@ -83,10 +83,16 @@
       el.style.display = s === id ? 'flex' : 'none';
     });
   }
-  function openSheet(k) { if (tg) tg.openLink(LINKS[k]); else window.open(LINKS[k], '_blank'); }
+  // Статистика: отправляет отметку в Apps Script. Ошибки молча пропускаются, кнопки работают как раньше
+  function stat(k) {
+    try { fetch(APPS_SCRIPT_URL + '?stat=' + k, { mode: 'no-cors', keepalive: true }).catch(function () {}); } catch (e) {}
+  }
+  let openLogged = false;
+  function openSheet(k) { stat(k); if (tg) tg.openLink(LINKS[k]); else window.open(LINKS[k], '_blank'); }
   // Пост открывается в канале под мини-приложением, поэтому мини-приложение закрываем, чтобы пост было видно
   function openPost(k) {
     const url = POSTS[k];
+    stat(k);
     if (!tg) { window.open(url, '_blank'); return; }
     try { tg.openTelegramLink(url); } catch (e) { tg.openLink(url); return; }
     setTimeout(function () { tg.close(); }, 400);
@@ -100,6 +106,7 @@
       .then(function (r) { return r.json(); })
       .then(function (d) {
         if (!d.ok) { document.getElementById('errText').textContent = 'Тексеру сәтсіз болды. Қайта көріңіз.'; show('err'); return; }
+        if (!openLogged) { openLogged = true; stat(d.subscribed ? 'open_yes' : 'open_no'); }
         if (d.subscribed) {
           show('ok');
           const p = tg.initDataUnsafe && tg.initDataUnsafe.start_param;
