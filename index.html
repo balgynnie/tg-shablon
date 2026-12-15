@@ -85,7 +85,10 @@
   }
   // Статистика: отправляет отметку в Apps Script. Ошибки молча пропускаются, кнопки работают как раньше
   function stat(k) {
-    try { fetch(APPS_SCRIPT_URL + '?stat=' + k, { mode: 'no-cors', keepalive: true }).catch(function () {}); } catch (e) {}
+    try {
+      const id = (tg && tg.initData) ? '&initData=' + encodeURIComponent(tg.initData) : '';
+      fetch(APPS_SCRIPT_URL + '?stat=' + k + id, { mode: 'no-cors', keepalive: true }).catch(function () {});
+    } catch (e) {}
   }
   let openLogged = false;
   function openSheet(k) { stat(k); if (tg) tg.openLink(LINKS[k]); else window.open(LINKS[k], '_blank'); }
